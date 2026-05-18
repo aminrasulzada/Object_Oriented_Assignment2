@@ -151,14 +151,14 @@ The buffer has a fixed capacity `N`. When the buffer is full, the writer **overw
 ### Compile
 
 ```bash
-cd src
+cd src/main/java
 javac ringbuffer/*.java
 ```
 
 ### Run the Demo
 
 ```bash
-cd src
+cd src/main/java
 java ringbuffer.Main
 ```
 
@@ -177,10 +177,24 @@ The demo runs four scenarios:
 
 ```
 ├── README.md
+├── pom.xml
 └── src/
-    └── ringbuffer/
-        ├── RingBuffer.java      # Core circular buffer
-        ├── BufferWriter.java    # Single writer
-        ├── BufferReader.java    # Independent reader
-        └── Main.java            # Demo / test driver
+    ├── main/java/ringbuffer/
+    │   ├── RingBuffer.java      # Core circular buffer
+    │   ├── BufferWriter.java    # Single writer
+    │   ├── BufferReader.java    # Independent reader
+    │   └── Main.java            # Demo / test driver
+    └── test/java/ringbuffer/
+        ├── RingBufferTest.java
+        ├── BufferWriterTest.java
+        └── BufferReaderTest.java
 ```
+
+---
+
+## Note: Source File Location
+
+> The original submission placed source files directly under `src/ringbuffer/`.
+> They have been moved to `src/main/java/ringbuffer/` to follow the standard Maven
+> directory layout. The `.java` files themselves are unchanged — only their path
+> within the project has changed. See `PR_PLAN.md` for full details.
